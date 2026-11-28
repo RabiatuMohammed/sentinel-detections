@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+### Changed
+- README: added Known limitations; defined "Validated" as lab-tested, not production-tested; listed the DA-03 rule export.
+- DET-PHI-01: aligned the wording of the first playbook failure (400 BadRequest) across the READMEs and the write-up.
+- tools/package.json: name, description and licence (MIT) now match the repo.
+
 ## [1.2.0] - 2026-11-27
 ### Added
 - DET-PHI-01: PHI bulk download from an unfamiliar network. Rule query, Sentinel rule export, response playbook (Logic App template and Graph permission script), synthetic test harness, and lab validation results from 20 to 24 November 2026.

@@ -20,6 +20,7 @@ Two questions drive this repo: does a detection catch what it should without bur
 | `assurance/A03-expected-tables-missing.kql` | The tables my rules depend on, flagging any with no data in 30 days |
 | `assurance/DA-02-critical-log-source-silent.kql` | Hourly rule that raises an incident when a normally active source goes quiet |
 | `assurance/DA-03-officeactivity-late-arrival.kql` | Hourly rule that raises an incident when OfficeActivity records arrive more than a day late (DET-PHI-01 ignores them) |
+| `assurance/DA-03-officeactivity-late-arrival.rule.json` | The same DA-03 rule exported from Sentinel (ARM template, one parameter: `workspace`), ready to deploy |
 | `watchlists/Leavers-sample.csv` | Sample leavers list (fake accounts) |
 | `watchlists/PHI-Sensitive-Sites-sample.csv` | Sample list of SharePoint and OneDrive sites that hold patient data (contoso URLs) |
 | `docs/DET-PHI-01/` | DET-PHI-01 write-up (PDF) and the redacted screenshots from the live tests |
@@ -43,7 +44,7 @@ Two questions drive this repo: does a detection catch what it should without bur
 - **DET** = Detection Rule
 - **ASSUR** = Detection Assurance (Health Check)
 - **INV** = Investigation Query
-- Validated = Tested in a live Microsoft 365 and Microsoft Sentinel lab environment
+- Validated = tested in my live Microsoft 365 and Microsoft Sentinel lab tenant, not in a production environment
 
 ## Leaver account detection
 
@@ -104,7 +105,7 @@ In testing, the test leaver showed 38 sign-ins from both tables, back the same d
 | 24 Nov, morning | Download to containment in 55 minutes, no manual step. Entra ID audit log shows the revocation by the playbook |
 | 24 Nov, evening | Watchlist-only match; the alert joined an open incident and a second automation rule ran the playbook. Download to containment in about 27 minutes; the session was dead at the first check, 6.5 minutes after the revoke |
 
-Things the live tests changed: an audit record arrived 674 minutes late, so the rule now reads records by arrival time and DA-03 watches for anything later than a day; the VPN client showed an IPv4 address while SharePoint logged IPv6; and the first playbook run failed with a 400 because Logic Apps reads `@@` as an escaped `@`.
+Things the live tests changed: an audit record arrived 674 minutes late, so the rule now reads records by arrival time and DA-03 watches for anything later than a day; the VPN client showed an IPv4 address while SharePoint logged IPv6; and the first playbook run returned 400 BadRequest because the user address in the Graph URI was malformed (Logic Apps reads `@@` as an escaped `@`, so the UPN suffix stayed as literal text) and the request had no `Content-Type` header.
 
 Full write-up, setup order, limitations and evidence: [`detections/DET-PHI-01-phi-bulk-download/`](detections/DET-PHI-01-phi-bulk-download/) and [`docs/DET-PHI-01/`](docs/DET-PHI-01/).
 
@@ -125,6 +126,15 @@ A detection can be enabled and look healthy while its data source has stopped se
 - Adjust the `Thresholds` table in DA-02 to how often each of your tables normally receives data.
 - Run any query in Logs over a few days before turning it into a rule.
 
-No tenant IDs, real user data or secrets are included.
+## Known limitations
+
+- Everything here was tested in one small lab tenant, with test accounts and synthetic files. None of it has run against production data or production volumes.
+- "Validated" in the tables above means lab-tested, not production-tested. Thresholds and exclusions need tuning against each tenant's own activity before a rule raises incidents.
+- In DET-PHI-01, two response paths are untested: the comment the playbook posts when the revoke fails, and a Medium incident raised to High by a later alert.
+- There is no automated test pipeline yet. `tools/validate.js` and the DET-PHI-01 test harness are run by hand.
+
+## What is and is not in this repo
+
+No tenant IDs, subscription IDs, secrets or real user data are included. The DET-PHI-01 evidence screenshots show a lab test account (`testleaver`) on my own domain and lab object IDs; tenant names and the subscription ID are blacked out.
 
 Where an AI assistant drafted code or documentation, that detection's README says which parts and how I tested them.

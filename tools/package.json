@@ -1,15 +1,14 @@
 {
-  "name": "phi-exfil",
+  "name": "sentinel-detections-tools",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Offline KQL syntax and schema check for this repo, using Microsoft's Kusto.Language parser",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "validate": "node validate.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Rabiatu Mohammed",
+  "license": "MIT",
   "dependencies": {
     "@kusto/language-service-next": "^12.4.1"
-  }
+  },
+  "private": true
 }
