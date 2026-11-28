@@ -2,8 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [1.2.1] - Unreleased
 ### Changed
+- DET-PHI-01 write-up revised to v1.2.1 (`docs/DET-PHI-01/DET-PHI-01-brief-v1.2.1.pdf`): corrections and the repository link only. The rule, playbook and tests are unchanged from 1.2.0.
 - README: added Known limitations; defined "Validated" as lab-tested, not production-tested; listed the DA-03 rule export.
 - DET-PHI-01: aligned the wording of the first playbook failure (400 BadRequest) across the READMEs and the write-up.
 - tools/package.json: name, description and licence (MIT) now match the repo.

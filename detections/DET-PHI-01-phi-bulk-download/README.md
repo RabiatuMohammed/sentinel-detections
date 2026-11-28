@@ -1,6 +1,6 @@
 # DET-PHI-01: PHI bulk download from an unfamiliar network
 
-Rabiatu Mohammed · Secure Scale Systems Ltd · validated 20 to 24 November 2026
+Rabiatu Mohammed · Secure Scale Systems Ltd · validated 20 to 24 November 2026 · write-up v1.2.1
 
 This rule alerts when one user downloads 50 or more distinct files from PHI locations in SharePoint or OneDrive, from an IP address that does not appear in that user's sign-in history. On a High incident a Logic App playbook revokes the user's sign-in sessions and comments on the incident. It runs as a scheduled Sentinel rule, hourly, over a 14-day query period.
 
@@ -40,7 +40,7 @@ Before publishing I checked the write-up against Microsoft's documentation and m
 | `../../assurance/DA-03-officeactivity-late-arrival.kql` | Companion health rule: alerts when OfficeActivity records arrive more than 1 day late |
 | `../../assurance/DA-03-officeactivity-late-arrival.rule.json` | The health rule exported from Sentinel (ARM template, one parameter: `workspace`) |
 | `../../watchlists/PHI-Sensitive-Sites-sample.csv` | Sample watchlist (contoso URLs) |
-| `../../docs/DET-PHI-01/` | Write-up (PDF) and the redacted screenshots behind every live result below |
+| `../../docs/DET-PHI-01/` | Write-up (`DET-PHI-01-brief-v1.2.1.pdf`) and the redacted screenshots behind every live result below |
 
 ## Prerequisites
 

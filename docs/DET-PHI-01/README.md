@@ -1,6 +1,6 @@
 # DET-PHI-01 evidence
 
-`DET-PHI-01-brief.pdf` is the full write-up. The screenshots below back the live results in it. Browser bars, tabs, tenant names and the subscription ID are removed or blacked out; nothing else is edited. Times are West Africa Time (UTC+1).
+`DET-PHI-01-brief-v1.2.1.pdf` is the full write-up (version 1.2.1). The v1.2.0 write-up is attached to the v1.2.0 release. The screenshots below back the live results in it. Browser bars, tabs, tenant names and the subscription ID are removed or blacked out; nothing else is edited. Times are West Africa Time (UTC+1).
 
 | File | Shows |
 |---|---|
