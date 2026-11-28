@@ -21,7 +21,7 @@ I wrote the first version and set the requirements: catch a stolen session pulli
 
 Claude (Anthropic) rewrote the query, drafted the playbook template and the test harness, and helped draft this README and the write-up in `docs/DET-PHI-01/`. I deployed every piece myself in my own Microsoft 365 and Sentinel tenant and ran the live tests.
 
-Testing caught three things the drafts had wrong. The live workspace rejected `SiteUrl`, a column that does not exist, even though the offline parser had accepted it; the real column is `Site_Url`. The first playbook run returned 400 BadRequest because the user address in the Graph URI was malformed (Logic Apps reads `@@` as an escaped `@`, so the UPN suffix stayed as literal text) and the request had no `Content-Type` header. One audit record arrived 674 minutes after the event, which is why the rule now reads records by arrival time.
+Testing caught three things the drafts had wrong. The live workspace rejected `SiteUrl`, a column that does not exist, even though the offline parser had accepted it; the real column is `Site_Url`. The first playbook run returned 400 BadRequest: the user address in the Graph request URI was malformed and the request had no `Content-Type` header. One audit record arrived 674 minutes after the event, which is why the rule now reads records by arrival time.
 
 Before publishing I checked the write-up against Microsoft's documentation and my screenshots and removed two statements that went past the evidence.
 
@@ -188,7 +188,7 @@ The live runs used a test account downloading 60 synthetic files through a VPN. 
 | Late-arriving data | One `FileDownloaded` record arrived 674 minutes after the event; two others arrived in 8 and 6 minutes |
 | Zip downloads | A 60-file OneDrive web download (one zip in the browser) logged 60 `FileDownloaded` events, one per file |
 | Live detection | 60 test files downloaded by a test account through a VPN raised a High alert on the next hourly run |
-| Playbook, first run | Failed: `400 BadRequest`. The user address in the Graph URI was malformed: it contained a literal `{item()?['UPNSuffix']}` because Logic Apps reads `@@` as an escaped `@`. The request also had no `Content-Type` header |
+| Playbook, first run | Failed: `400 BadRequest`. The user address in the Graph request URI was malformed and the request had no `Content-Type` header. Both were fixed in code view. The failed run (1.31 s) is in the runs list in screenshots 02, 07 and 21 |
 | Playbook, after fix | Revoke returned `200`, `"value": true`. The Entra ID audit log for the test account recorded the change initiated by PB-PHI-Exfil-Contain |
 | Incident comment | The first successful run wrote a literal `{item()?['UPNSuffix']}` in the comment while every step showed Succeeded. Fixed the same way; confirmed by reading `SecurityIncident.Comments` |
 | Session kill | Reloading the test account's browser session redirected to the Microsoft sign-in page and asked for the password |

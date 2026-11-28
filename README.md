@@ -105,7 +105,7 @@ In testing, the test leaver showed 38 sign-ins from both tables, back the same d
 | 24 Nov, morning | Download to containment in 55 minutes, no manual step. Entra ID audit log shows the revocation by the playbook |
 | 24 Nov, evening | Watchlist-only match; the alert joined an open incident and a second automation rule ran the playbook. Download to containment in about 27 minutes; the session was dead at the first check, 6.5 minutes after the revoke |
 
-Things the live tests changed: an audit record arrived 674 minutes late, so the rule now reads records by arrival time and DA-03 watches for anything later than a day; the VPN client showed an IPv4 address while SharePoint logged IPv6; and the first playbook run returned 400 BadRequest because the user address in the Graph URI was malformed (Logic Apps reads `@@` as an escaped `@`, so the UPN suffix stayed as literal text) and the request had no `Content-Type` header.
+Things the live tests changed: an audit record arrived 674 minutes late, so the rule now reads records by arrival time and DA-03 watches for anything later than a day; the VPN client showed an IPv4 address while SharePoint logged IPv6; and the first playbook run returned 400 BadRequest: the user address in the Graph request URI was malformed and the request had no `Content-Type` header.
 
 Full write-up, setup order, limitations and evidence: [`detections/DET-PHI-01-phi-bulk-download/`](detections/DET-PHI-01-phi-bulk-download/) and [`docs/DET-PHI-01/`](docs/DET-PHI-01/).
 
