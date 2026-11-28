@@ -32,3 +32,7 @@
 | `26-alert-custom-details.png` | StartTime, EndTime and Sites on the evening alert |
 | `27-entra-audit-2302-actor.png` | Entra ID audit log at 23:02:37, initiated by the playbook |
 | `28-entra-audit-2302-modified.png` | StsRefreshTokensValidFrom moved to 2026-11-24T22:02:36Z |
+
+## Lab account hygiene
+
+The account in these screenshots, `testleaver@securescalesystems.com`, is a lab account created for these tests. It has MFA turned on, is excluded from no Conditional Access policy, and is disabled when testing finishes. No real user's account or data appears in this folder.
