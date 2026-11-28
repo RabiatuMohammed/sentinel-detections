@@ -24,7 +24,7 @@ Two questions drive this repo: does a detection catch what it should without bur
 | `watchlists/Leavers-sample.csv` | Sample leavers list (fake accounts) |
 | `watchlists/PHI-Sensitive-Sites-sample.csv` | Sample list of SharePoint and OneDrive sites that hold patient data (contoso URLs) |
 | `docs/DET-PHI-01/` | DET-PHI-01 write-up (PDF) and the redacted screenshots from the live tests |
-| `tools/validate.js` | Offline syntax and schema check for the KQL, using Microsoft's Kusto.Language parser |
+| `tools/validate.js` | Offline syntax and schema check for the KQL, using Microsoft's Kusto.Language parser against a hand-written subset of the Sentinel schema |
 
 
 ## MITRE ATT&CK Mapping
@@ -125,13 +125,14 @@ A detection can be enabled and look healthy while its data source has stopped se
 - For DET-PHI-01, create a watchlist with alias `PHI-Sensitive-Sites`, SearchKey `SiteUrl`, and follow the setup order in its README.
 - Adjust the `Thresholds` table in DA-02 to how often each of your tables normally receives data.
 - Run any query in Logs over a few days before turning it into a rule.
+- To check every query offline: `cd tools && npm install && cd .. && node tools/validate.js $(git ls-files '*.kql')`.
 
 ## Known limitations
 
 - Everything here was tested in one small lab tenant, with test accounts and synthetic files. None of it has run against production data or production volumes.
 - "Validated" in the tables above means lab-tested, not production-tested. Thresholds and exclusions need tuning against each tenant's own activity before a rule raises incidents.
 - In DET-PHI-01, two response paths are untested: the comment the playbook posts when the revoke fails, and a Medium incident raised to High by a later alert.
-- There is no automated test pipeline yet. `tools/validate.js` and the DET-PHI-01 test harness are run by hand.
+- There is no automated test pipeline yet. `tools/validate.js` and the DET-PHI-01 test harness are run by hand. The last validator run (28 November 2026) passed 16 of the 17 `.kql` files; the 17th, `debug-tail.kql`, is a fragment and is checked as part of `debug-pipeline.kql`. A pass means the syntax is valid and every table and column resolves against the validator's schema subset; it does not run the query against data.
 
 ## What is and is not in this repo
 
