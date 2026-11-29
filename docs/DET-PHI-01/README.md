@@ -35,4 +35,4 @@
 
 ## Lab account hygiene
 
-The account in these screenshots, `testleaver@securescalesystems.com`, is a lab account created for these tests. It has MFA turned on, is excluded from no Conditional Access policy, and is disabled when testing finishes. No real user's account or data appears in this folder.
+The account in these screenshots, `testleaver@securescalesystems.com`, is a test account in my lab tenant. During the test runs it had to pass MFA under Conditional Access policy CA003, and no Conditional Access policy excluded it. I keep it disabled between test runs. No real user's account or data appears in this folder.
