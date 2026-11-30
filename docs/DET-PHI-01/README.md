@@ -1,6 +1,6 @@
 # DET-PHI-01 evidence
 
-`DET-PHI-01-brief.pdf` is the full write-up. The screenshots below back the live results in it. Browser bars, tabs, tenant names and the subscription ID are removed or blacked out; nothing else is edited. Times are West Africa Time (UTC+1).
+`DET-PHI-01-brief-v1.2.1.pdf` is the full write-up (version 1.2.1). The v1.2.0 write-up is attached to the v1.2.0 release. The screenshots below back the live results in it. Browser bars, tabs, tenant names and the subscription ID are removed or blacked out; nothing else is edited. Times are West Africa Time (UTC+1).
 
 | File | Shows |
 |---|---|
@@ -32,3 +32,7 @@
 | `26-alert-custom-details.png` | StartTime, EndTime and Sites on the evening alert |
 | `27-entra-audit-2302-actor.png` | Entra ID audit log at 23:02:37, initiated by the playbook |
 | `28-entra-audit-2302-modified.png` | StsRefreshTokensValidFrom moved to 2026-11-24T22:02:36Z |
+
+## Lab account hygiene
+
+The account in these screenshots, `testleaver@securescalesystems.com`, is a test account in my lab tenant. During the test runs it had to pass MFA under Conditional Access policy CA003, and no Conditional Access policy excluded it. I keep it disabled between test runs. No real user's account or data appears in this folder.

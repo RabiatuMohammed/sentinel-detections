@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.1] - 2026-11-30
+### Added
+- `docs/DET-PHI-01/evidence-review-checklist.md`: what to check in each screenshot before sharing.
+- `docs/DET-PHI-01/README.md`: lab account hygiene note for the test account in the screenshots.
+
+### Changed
+- DET-PHI-01 write-up revised to v1.2.1 (`docs/DET-PHI-01/DET-PHI-01-brief-v1.2.1.pdf`): corrections and the repository link only. The rule, playbook and tests are unchanged from 1.2.0.
+- README: added Known limitations; defined "Validated" as lab-tested, not production-tested; listed the DA-03 rule export.
+- DET-PHI-01: aligned the wording of the first playbook failure (400 BadRequest) across the READMEs and the write-up.
+- tools/package.json: name, description and licence (MIT) now match the repo.
+- tools/validate.js: schema covers every table the repo queries, checks many files in one run, and reports `debug-tail.kql` as a fragment. Result: 16 passed, 0 failed, 1 skipped.
+
 ## [1.2.0] - 2026-11-27
 ### Added
 - DET-PHI-01: PHI bulk download from an unfamiliar network. Rule query, Sentinel rule export, response playbook (Logic App template and Graph permission script), synthetic test harness, and lab validation results from 20 to 24 November 2026.
