@@ -92,6 +92,8 @@ The scheduled rules look back 7 days, so a leaver who got back in three weeks ag
 
 In testing, the test leaver showed 38 sign-ins from both tables, back the same day they left. `FirstSeenAfterLeave` is the earliest sign-in still in retention, so if it sits at the retention edge, the true first return may be earlier.
 
+An adapted version of this query, using Sentinel's built-in Terminated Employees watchlist template, was accepted into Microsoft's Azure-Sentinel repository as `Hunting Queries/SigninLogs/SigninsAfterEmployeeTermination.yaml` ([PR #15666](https://github.com/Azure/Azure-Sentinel/pull/15666), merged 1 December 2026).
+
 ## PHI bulk download (DET-PHI-01)
 
 **The problem.** An attacker with a stolen session token can sign in past MFA and pull patient records in bulk before anyone notices. Healthcare ransomware groups steal data before encrypting it, so the download is the last point to stop the breach.
@@ -118,6 +120,15 @@ A detection can be enabled and look healthy while its data source has stopped se
 - In my environment, A03 showed **3 of 6** sources my rules depended on had sent nothing for 30 days (OfficeActivity, DeviceProcessEvents, DeviceLogonEvents), so **4 of 10** rules could not fire.
 - **DA-02** now checks every hour, with a separate allowed-silence window per table. AuditLogs being quiet for two days is normal in a small tenant; SigninLogs being quiet for two days is not.
 - **DA-03** checks every hour for OfficeActivity records that arrive more than a day after the event, which DET-PHI-01 would never evaluate.
+
+## Upstream contributions
+
+Work from this repo that Microsoft's Azure-Sentinel maintainers reviewed and merged:
+
+| PR | Change | Merged |
+|---|---|---|
+| [#15666](https://github.com/Azure/Azure-Sentinel/pull/15666) | New hunting query: successful sign-ins after an employee's termination date, from `SigninLogs` and `AADNonInteractiveUserSignInLogs` (adapted from INV-03) | 1 December 2026 |
+| [#15633](https://github.com/Azure/Azure-Sentinel/pull/15633) | Added MITRE ATT&CK T1078.004 (Cloud Accounts) to the existing analytics rule SigninAttemptsByIPviaDisabledAccounts and bumped its version (2.1.4 to 2.1.5) | November 2026 |
 
 ## Break my detection
 

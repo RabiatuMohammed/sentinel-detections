@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 ### Added
+- README: Upstream contributions section listing Azure-Sentinel PRs #15666 and #15633.
 - Break my detection: an issue template for reporting a missed attack or a false positive, and a README section on how reports are handled and credited.
 
 ## [1.2.1] - 2026-11-30
