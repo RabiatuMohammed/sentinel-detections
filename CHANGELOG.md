@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+### Added
+- Break my detection: an issue template for reporting a missed attack or a false positive, and a README section on how reports are handled and credited.
+
 ## [1.2.1] - 2026-11-30
 ### Added
 - `docs/DET-PHI-01/evidence-review-checklist.md`: what to check in each screenshot before sharing.

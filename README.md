@@ -119,6 +119,10 @@ A detection can be enabled and look healthy while its data source has stopped se
 - **DA-02** now checks every hour, with a separate allowed-silence window per table. AuditLogs being quiet for two days is normal in a small tenant; SigninLogs being quiet for two days is not.
 - **DA-03** checks every hour for OfficeActivity records that arrive more than a day after the event, which DET-PHI-01 would never evaluate.
 
+## Break my detection
+
+Think one of these detections misses an attack, or alerts on something harmless? [Open a Break my detection issue](https://github.com/RabiatuMohammed/sentinel-detections/issues/new?template=break-my-detection.yml) and describe the scenario with synthetic data. If you're right, I add it to the test harness, fix the rule or document the gap as a known limitation, publish the result, and credit you by name unless you'd rather I didn't. INV-03 started the same way, from a suggestion after the leaver write-up.
+
 ## Using these
 
 - Create a watchlist with alias `Leavers`, SearchKey `UserPrincipalName`, from your HR leavers data.

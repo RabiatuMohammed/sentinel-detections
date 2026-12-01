@@ -1,0 +1,65 @@
+name: Break my detection
+description: Describe an attack a detection here misses, or something harmless it alerts on.
+title: "[Break] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying to break it. If you're right, I add your scenario to the test harness, fix the rule or document the gap as a known limitation, and credit you by name in the README and CHANGELOG (tell me below if you'd rather not be named).
+
+        Use synthetic data only. Don't paste real user names, IP addresses, tenant IDs or log exports.
+  - type: dropdown
+    id: detection
+    attributes:
+      label: Which detection?
+      options:
+        - DET-PHI-01 PHI bulk download
+        - DET-LEAVER-01 Leaver account sign-in
+        - DET-LEAVER-02 Leaver account re-enabled
+        - DET-01 Potential brute force
+        - INV-03 Leaver sign-ins since leave date
+        - DA-02 Critical log source silent
+        - DA-03 OfficeActivity late arrival
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What does it get wrong?
+      options:
+        - It misses an attack (false negative)
+        - It alerts on something harmless (false positive)
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: The scenario
+      description: What the attacker or user does, step by step. Think of it as user number 10 in the harness.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen, and what happens instead?
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Synthetic data or KQL to reproduce it (optional)
+      render: kql
+  - type: input
+    id: credit
+    attributes:
+      label: How should I credit you?
+      description: Name and link, or "don't name me".
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Before you submit
+      options:
+        - label: I've used synthetic data only, with no real names, IPs, tenant IDs or log exports.
+          required: true

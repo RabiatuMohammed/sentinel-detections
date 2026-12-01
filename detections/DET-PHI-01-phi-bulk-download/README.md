@@ -223,3 +223,5 @@ The live runs used a test account downloading 60 synthetic files through a VPN. 
 - **The revoke-failed comment has not been tested with a real failure.**
 - **Containment timing was not measured exactly.** On 24 Nov the session was already dead at the first check, 6.5 minutes after the revoke.
 - **The Sentinel connector actions in the playbook (Entities - Get Accounts, Add comment to incident) were shown as Preview in the designer.** I tested them as they behaved in November 2026 and would rerun the live test if Microsoft changes them.
+
+Found a case that isn't listed here? [Open a Break my detection issue](https://github.com/RabiatuMohammed/sentinel-detections/issues/new?template=break-my-detection.yml). The harness has nine users; if you can describe a tenth that the rule gets wrong, it goes in.
