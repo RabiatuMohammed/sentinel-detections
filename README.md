@@ -33,7 +33,7 @@ Two questions drive this repo: does a detection catch what it should without bur
 |:---|:---|:---|:---|:---|:---|:---|
 | **DET-01** | [Potential Brute Force Attack](detections/01-brute-force-detection.md) | Credential Access (TA0006) | Brute Force (T1110) | Password Guessing (T1110.001) | SigninLogs | Validated |
 | **DET-02** | [Leaver Account Sign-In](detections/DET-LEAVER-01-leaver-signin-v2.kql) | Initial Access (TA0001), Persistence (TA0003) | Valid Accounts (T1078) | Cloud Accounts (T1078.004) | SigninLogs, Watchlist | Validated |
-| **DET-03** | [Leaver Account Re-enabled](detections/DET-LEAVER-02-leaver-account-reenabled.kql) | Persistence (TA0003) | Account Manipulation (T1098) | - | AuditLogs, Watchlist | Validated |
+| **DET-03** | [Leaver Account Re-enabled](detections/DET-LEAVER-02-leaver-account-reenabled.kql) | Persistence (TA0003) | Account Manipulation (T1098) | - | AuditLogs, Watchlist | Validated, deployed 4 Dec 2026 |
 | **DET-04** | [PHI Bulk Download from Unfamiliar Network](detections/DET-PHI-01-phi-bulk-download/) | Collection (TA0009), Initial Access (TA0001) | Data from Cloud Storage (T1530), Data from Information Repositories (T1213), Valid Accounts (T1078) | SharePoint (T1213.002), Cloud Accounts (T1078.004) | OfficeActivity, SigninLogs, AADNonInteractiveUserSignInLogs, Watchlist | Validated |
 | **INV-03** | [Leaver Sign-ins Since Leave Date](investigation/INV-03-leaver-signins-since-leave-date.kql) | Initial Access (TA0001), Persistence (TA0003) | Valid Accounts (T1078) | Cloud Accounts (T1078.004) | SigninLogs, AADNonInteractiveUserSignInLogs, Watchlist | Validated |
 | **ASSUR-01** | [Data Source Health Overview](assurance/A01-data-source-health-overview.kql) | Defense Evasion (TA0005) | Indicator Removal (T1070) | - | Usage | Validated |
@@ -81,6 +81,21 @@ The re-enable is the moment that matters. Disabling her was the right ending, so
 Two things I learned on the way:
 - The sign-in screen told the user her account was **locked**, but the log said **disabled** (50057). Locked would have been 50053. Go by the code.
 - Most of the 22 audit events for the account were Microsoft's own services tidying up after each change. Only two rows were a person making a decision. INV-01 shows the app name for the rest, so they're easy to set aside.
+
+### 4 December 2026: the rule was not running
+
+On 1 November the query returned the right row when I ran it by hand, and I counted DET-LEAVER-02 as proven. No analytics rule was running it. I found that on 4 December.
+
+| Time (UTC) | What happened |
+|---|---|
+| 06:21 | A usage check showed AuditLogs, the table this rule reads, silent for 28 hours |
+| 13:02 | Test account re-enabled. The event reached Sentinel at 13:05, so the source was quiet, not broken |
+| 13:02 | The query found the event when run by hand. No incident appeared |
+| About 17:00 | Analytics had no rule for DET-LEAVER-02 under any name. Deployed it as a scheduled rule (settings in the `.kql` header) |
+| 17:29 | Test account re-enabled again |
+| 17:59 | Incident 244 opened, naming the test account and the account that re-enabled it. Closed as a security test; account disabled again |
+
+What changed: a detection here now counts as proven only when a test produces an incident, not when a query returns a row.
 
 ## Hunting from the leave date
 
