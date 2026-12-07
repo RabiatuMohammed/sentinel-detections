@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
+### Changed
+- DET-LEAVER-02 deployed as a scheduled analytics rule and proven end to end on 4 December 2026 (incident 244). The `.kql` file now matches the deployed rule: hourly run, 14-day lookback, `ingestion_time()` filter, entity mapping in the header.
+- README: "4 December 2026: the rule was not running" section; DET-03 status now shows the deployment date.
+
 ### Added
 - README: Upstream contributions section listing Azure-Sentinel PRs #15666 and #15633.
 - Break my detection: an issue template for reporting a missed attack or a false positive, and a README section on how reports are handled and credited.
